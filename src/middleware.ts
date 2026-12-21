@@ -8,9 +8,7 @@ const UNDER_CONSTRUCTION = true
 export function middleware(request: NextRequest) {
   if (!UNDER_CONSTRUCTION) return NextResponse.next()
   const path = request.nextUrl.pathname
-  // Pages that stay open while the rest of the site is under construction.
   if (path === '/under-construction') return NextResponse.next()
-  if (path.startsWith('/products/visual-counter')) return NextResponse.next()
   return NextResponse.rewrite(new URL('/under-construction', request.url))
 }
 
